@@ -1,6 +1,6 @@
 // Cachea solo archivos de la PWA; NO almacena productos, stock, fichas ni datos de clientes.
-const CACHE='mundo-dxn-shell-v1';
-const ARCHIVOS=['./','./index.html','./pwa-config.js','./pwa-bridge.js','./manifest.webmanifest','./assets/logo-dxn.png','./assets/icon-192.png','./assets/icon-512.png'];
+const CACHE='mundo-dxn-shell-v2';
+const ARCHIVOS=['./','./index.html','./pwa-config.js','./pwa-bridge.js','./manifest.webmanifest','./logo-dxn.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARCHIVOS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
