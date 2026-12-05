@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "UN MUNDO DIGITAL DXN Perú",
+  "short_name": "Mundo DXN",
+  "description": "Catálogo DXN Perú: productos, precios y pedidos por WhatsApp",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "es-PE",
+  "orientation": "any",
+  "background_color": "#f5f8fc",
+  "theme_color": "#203f91",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
