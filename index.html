@@ -204,7 +204,7 @@
     }
   </style>
 
-  <!-- DXN: encabezado compacto y fijo; mantiene botones y lógica originales -->
+  <!-- DXN: cabecera fija, proporcionada y de ancho completo -->
   <style>
     header.brand-gradient {
       position: sticky;
@@ -212,91 +212,118 @@
       z-index: 40;
       box-shadow: 0 3px 14px rgba(12, 30, 74, .18);
     }
+    /* Distribución: logo + nombre, y controles alineados a la derecha. */
     header.brand-gradient .dxn-cabecera-compartir {
-      padding-top: 9px !important;
-      padding-bottom: 10px !important;
+      max-width: none !important;
+      width: 100%;
+      padding: 13px clamp(15px, 2.6vw, 44px) 14px !important;
     }
     header.brand-gradient .dxn-cabecera-marca {
+      display: flex;
+      width: 100%;
       flex-wrap: nowrap !important;
-      gap: 10px !important;
+      gap: 13px !important;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header.brand-gradient .dxn-cabecera-marca > div:nth-child(2) {
+      flex: 1 1 auto;
+      min-width: 0;
     }
     header.brand-gradient .dxn-brand-logo {
-      width: 46px; height: 46px; flex: 0 0 46px;
-      padding: 4px; border-radius: 11px;
+      width: 58px; height: 58px;
+      flex: 0 0 58px;
+      padding: 5px;
+      border-radius: 13px;
     }
     header.brand-gradient .dxn-header-kicker {
-      font-size: 9px; letter-spacing: 1.3px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      line-height: 1.15;
     }
     header.brand-gradient .dxn-header-name {
-      font-size: clamp(14px, 2.1vw, 19px);
-      line-height: 1.15;
-      margin-top: 2px;
+      font-size: clamp(19px, 2.1vw, 25px);
+      line-height: 1.12;
+      margin-top: 4px;
+      letter-spacing: -.3px;
     }
     header.brand-gradient .dxn-header-name + p {
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      margin-top: 2px;
+      font-size: 12px;
+      letter-spacing: 1.3px;
+      margin-top: 3px;
     }
     header.brand-gradient .dxn-acciones-superiores {
       order: initial !important;
       width: auto !important;
       margin: 0 0 0 auto !important;
-      gap: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex-shrink: 0;
     }
     header.brand-gradient .dxn-boton-rojo,
     header.brand-gradient .dxn-boton-carrito {
-      width: 49px; height: 46px;
-      border-radius: 11px;
-      gap: 1px;
-      font-size: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.12);
+      width: 60px;
+      height: 57px;
+      border-radius: 12px;
+      gap: 3px;
+      font-size: 9px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.13);
     }
     header.brand-gradient .dxn-acciones-superiores svg {
-      width: 18px; height: 18px;
+      width: 21px;
+      height: 21px;
     }
     header.brand-gradient .dxn-contador-carrito {
-      top: -5px; right: -5px;
-      min-width: 17px; height: 17px;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
       font-size: 9px;
     }
-    header.brand-gradient .dxn-encabezado-descripcion {
-      display: none;
-    }
+    header.brand-gradient .dxn-encabezado-descripcion { display: none; }
     header.brand-gradient #instalarDXN:not(.hidden) {
-      margin-top: 6px;
-      padding: 4px 10px;
+      margin-top: 7px;
+      padding: 5px 11px;
       font-size: 10px;
     }
     header.brand-gradient::after { height: 3px; }
-    @media (max-width: 480px) {
+
+    @media (max-width: 620px) {
       header.brand-gradient .dxn-cabecera-compartir {
-        padding-left: 9px !important;
-        padding-right: 9px !important;
+        padding: 11px 12px 12px !important;
       }
-      header.brand-gradient .dxn-cabecera-marca { gap: 6px !important; }
+      header.brand-gradient .dxn-cabecera-marca { gap: 9px !important; }
       header.brand-gradient .dxn-brand-logo {
-        width: 37px; height: 37px; flex: 0 0 37px;
-        padding: 3px; border-radius: 8px;
+        width: 45px;
+        height: 45px;
+        flex-basis: 45px;
+        padding: 4px;
+        border-radius: 10px;
       }
-      header.brand-gradient .dxn-header-kicker { font-size: 7px; letter-spacing: .6px; }
-      header.brand-gradient .dxn-header-name { font-size: 12px; }
-      header.brand-gradient .dxn-header-name + p { font-size: 8px; letter-spacing: .5px; }
-      header.brand-gradient .dxn-acciones-superiores { gap: 5px; }
+      header.brand-gradient .dxn-header-kicker { font-size: 9px; letter-spacing: .55px; }
+      header.brand-gradient .dxn-header-name { font-size: clamp(13px, 3.7vw, 17px); margin-top: 2px; }
+      header.brand-gradient .dxn-header-name + p { font-size: 10px; letter-spacing: .75px; margin-top: 2px; }
+      header.brand-gradient .dxn-acciones-superiores { gap: 6px; margin-bottom: 0 !important; }
       header.brand-gradient .dxn-boton-rojo,
       header.brand-gradient .dxn-boton-carrito {
-        width: 43px; height: 41px;
-        border-radius: 9px;
+        width: 47px; height: 45px;
         font-size: 7px;
+        border-radius: 10px;
       }
-      header.brand-gradient .dxn-acciones-superiores svg { width: 16px; height: 16px; }
+      header.brand-gradient .dxn-acciones-superiores svg { width: 18px; height: 18px; }
     }
-    @media (max-width: 360px) {
-      header.brand-gradient .dxn-header-kicker { display: none; }
-      header.brand-gradient .dxn-header-name { font-size: 11px; }
-      header.brand-gradient .dxn-brand-logo { width: 33px; height: 33px; flex-basis: 33px; }
+    @media (max-width: 370px) {
+      header.brand-gradient .dxn-cabecera-compartir { padding-left: 8px !important; padding-right: 8px !important; }
+      header.brand-gradient .dxn-cabecera-marca { gap: 6px !important; }
+      header.brand-gradient .dxn-brand-logo { width: 39px; height: 39px; flex-basis: 39px; }
+      header.brand-gradient .dxn-header-kicker { font-size: 8px; letter-spacing: 0; }
+      header.brand-gradient .dxn-header-name { font-size: 12px; }
+      header.brand-gradient .dxn-header-name + p { font-size: 9px; }
+      header.brand-gradient .dxn-acciones-superiores { gap: 4px; }
       header.brand-gradient .dxn-boton-rojo,
-      header.brand-gradient .dxn-boton-carrito { width: 39px; height: 39px; }
+      header.brand-gradient .dxn-boton-carrito { width: 41px; height: 42px; font-size: 6px; }
+      header.brand-gradient .dxn-acciones-superiores svg { width: 16px; height: 16px; }
     }
   </style>
 </head>
