@@ -100,6 +100,23 @@
       object-fit: contain;
       padding: 8px;
     }
+  
+  /* Acciones superiores: compartir a la derecha y carrito a su lado */
+  .dxn-cabecera-compartir{position:relative}
+  .dxn-acciones-superiores{display:flex;gap:10px;align-items:center;margin-left:auto;flex-shrink:0}
+  .dxn-boton-rojo,.dxn-boton-carrito{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;border:0;border-radius:15px;width:70px;height:68px;box-shadow:0 5px 18px rgba(0,0,0,.14);cursor:pointer;font-size:10px;font-weight:800;line-height:1.15;position:relative}
+  .dxn-boton-rojo{background:#d70f35}
+  .dxn-boton-rojo:hover{background:#b90c2d}
+  .dxn-boton-carrito{background:#ffcf16;color:#142035}
+  .dxn-boton-carrito:hover{background:#eabc0b}
+  .dxn-contador-carrito{position:absolute;top:-7px;right:-7px;display:flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 4px;background:#d70f35;color:white;border:2px solid white;border-radius:50%;font-size:10px;font-weight:900}
+  .dxn-boton-rojo:focus-visible,.dxn-boton-carrito:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  @media(max-width:620px){
+    .dxn-cabecera-marca{flex-wrap:wrap}
+    .dxn-acciones-superiores{width:100%;justify-content:flex-end;order:-1;margin-bottom:10px}
+    .dxn-boton-rojo,.dxn-boton-carrito{width:61px;height:57px;font-size:9px;border-radius:13px}
+    .dxn-acciones-superiores svg{width:20px;height:20px}
+  }
   </style>
 
   <!-- IDENTIDAD DXN: ajustes visuales sin modificar el JavaScript -->
@@ -194,9 +211,9 @@
 
   <header class="brand-gradient text-white">
 
-    <div class="max-w-7xl mx-auto px-4 pt-7 pb-6">
+    <div class="max-w-7xl mx-auto px-4 pt-7 pb-6 dxn-cabecera-compartir">
 
-      <div class="flex items-center gap-3 sm:gap-5">
+      <div class="flex items-center gap-3 sm:gap-5 dxn-cabecera-marca">
 
         <!-- Logotipo obtenido del PDF oficial DXN Perú y alojado con el PWA -->
         <div class="dxn-brand-logo shrink-0" aria-label="DXN">
@@ -223,11 +240,23 @@
           </p>
         </div>
 
+        <div class="dxn-acciones-superiores">
+          <button id="compartirCatalogoDXN" type="button" class="dxn-boton-rojo" aria-label="Compartir catálogo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.3M8.7 13.3l6.6 4.3"/></svg>
+            <span>Compartir</span>
+          </button>
+          <button id="botonCarrito" type="button" onclick="abrirCarrito()" class="dxn-boton-carrito" aria-label="Abrir carrito de compras">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.4 12.6a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+            <span>Carrito</span>
+            <span id="cantidadCarrito" class="dxn-contador-carrito" aria-label="Productos en el carrito">0</span>
+          </button>
+        </div>
       </div>
 
       <p class="text-sm mt-5 text-white/90">
         Descubre nuestros productos y encuentra lo que necesitas.
       </p>
+
       <button id="instalarDXN" type="button" class="mt-3 hidden text-xs font-bold border border-white/40 rounded-full px-4 py-2 hover:bg-white/10">📲 Instalar catálogo</button>
 
     </div>
@@ -1335,16 +1364,7 @@ var datos = [
 
   </script>
 
-<!-- BOTÓN FLOTANTE DEL CARRITO -->
-<button
-  id="botonCarrito"
-  type="button"
-  onclick="abrirCarrito()"
-  class="fixed bottom-5 right-5 z-40 bg-red-700 text-white rounded-2xl shadow-xl px-4 py-3 flex items-center gap-2 font-bold text-sm"
->
-  <span>🛒 Carrito</span>
-  <span id="cantidadCarrito" class="bg-white text-red-700 rounded-full min-w-[24px] h-6 flex items-center justify-center text-xs">0</span>
-</button>
+<!-- El carrito se encuentra ahora en el encabezado, no flotando abajo. -->
 
 <!-- VENTANA DEL CARRITO -->
 <div
@@ -1489,6 +1509,75 @@ var datos = [
     }
   });
   window.addEventListener('appinstalled',function(){instalar.classList.add('hidden');});
+})();
+</script>
+<!-- Modal de compartir catálogo DXN: inspirado en la interfaz de referencia -->
+<dialog id="modalCompartirDXN" class="dxn-dialogo-compartir" aria-labelledby="tituloCompartirDXN">
+ <div class="dxn-dialogo-cuerpo">
+  <img src="./logo-dxn.png" alt="Logotipo DXN" class="dxn-logo-compartir">
+  <h2 id="tituloCompartirDXN">Compartir catálogo</h2>
+  <p class="dxn-subtitulo-compartir">UN MUNDO DIGITAL DXN</p>
+  <p class="dxn-intro-compartir">Comparte nuestros productos, precios y novedades con tus amigos y clientes.</p>
+  <div class="dxn-url-compartir" id="vistaUrlCompartirDXN"></div>
+  <div class="dxn-acciones-compartir">
+    <button type="button" id="shareWhatsappDXN" class="dxn-share-verde">📱 Compartir por WhatsApp</button>
+    <button type="button" id="copiarCatalogoDXN" class="dxn-share-oscuro">🔗 Copiar enlace</button>
+    <button type="button" id="shareFacebookDXN" class="dxn-share-azul">Compartir por Facebook</button>
+    <button type="button" id="shareInstagramDXN" class="dxn-share-instagram">Compartir por Instagram</button>
+    <button type="button" id="compartirOtrasAppsDXN" class="dxn-share-amarillo">Más opciones para compartir</button>
+    <button type="button" id="cerrarCompartirDXN" class="dxn-share-cerrar">Cerrar</button>
+  </div>
+  <p id="estadoCompartirDXN" role="status" aria-live="polite" class="dxn-estado-compartir"></p>
+ </div>
+</dialog>
+<style>
+ .dxn-dialogo-compartir{padding:0;border:0;border-radius:22px;background:#fff;color:#142035;width:min(94vw,390px);max-height:90vh;overflow-y:auto;box-shadow:0 18px 55px rgba(0,0,0,.28)}
+ .dxn-dialogo-compartir::backdrop{background:rgba(0,0,0,.64)}
+ .dxn-dialogo-cuerpo{padding:23px 24px 25px;text-align:center}
+ .dxn-logo-compartir{display:block;width:112px;height:112px;object-fit:contain;margin:0 auto 12px}
+ #tituloCompartirDXN{font-size:20px;font-weight:800;line-height:1.2}
+ .dxn-subtitulo-compartir{color:#ed2735;font-size:13px;font-weight:700;margin-top:3px}
+ .dxn-intro-compartir{color:#6b7d9d;font-size:14px;line-height:1.45;margin:15px 0 18px}
+ .dxn-url-compartir{padding:13px 8px;background:#f0f3f8;border:1px solid #dfe5eb;border-radius:13px;word-break:break-all;font-size:12px;color:#343a45}
+ .dxn-acciones-compartir{display:grid;gap:12px;margin-top:16px}
+ .dxn-acciones-compartir button{border:0;min-height:51px;border-radius:12px;padding:10px 12px;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+ .dxn-share-verde{background:#15a64e}.dxn-share-oscuro{background:#111a30}.dxn-share-azul{background:#2b64e8}
+ .dxn-acciones-compartir .dxn-share-instagram{background:linear-gradient(115deg,#833ab4,#c13584,#e1306c,#f77737)}
+ .dxn-acciones-compartir .dxn-share-amarillo{background:#ffbf22;color:#15233a}
+ .dxn-acciones-compartir .dxn-share-cerrar{background:#edf1f6;color:#3e5067}
+ .dxn-acciones-compartir button:hover{filter:brightness(.95)}
+ .dxn-estado-compartir{font-size:12px;line-height:1.4;color:#526480;margin-top:10px;min-height:0}
+</style>
+<script>
+(function () {
+  'use strict';
+  var url = 'https://tinyurl.com/1126DXNJuley';
+  var titulo = 'UN MUNDO DIGITAL DXN | Catálogo Perú';
+  var texto = 'Explora los productos DXN, consulta precios y realiza tus pedidos por WhatsApp.';
+  var mensaje = titulo + '\n' + texto + '\n' + url;
+  var modal = document.getElementById('modalCompartirDXN');
+  var estado = document.getElementById('estadoCompartirDXN');
+  document.getElementById('vistaUrlCompartirDXN').textContent = url;
+  document.getElementById('compartirCatalogoDXN').addEventListener('click',function(){estado.textContent='';modal.showModal();});
+  document.getElementById('cerrarCompartirDXN').addEventListener('click',function(){modal.close();});
+  function abrir(destino){window.open(destino,'_blank','noopener,noreferrer');}
+  function copiar(valor){
+    if(navigator.clipboard && navigator.clipboard.writeText){return navigator.clipboard.writeText(valor);}
+    var campo=document.createElement('textarea');campo.value=valor;campo.style.position='fixed';campo.style.opacity='0';document.body.appendChild(campo);campo.select();
+    var exito=document.execCommand('copy');campo.remove();return exito?Promise.resolve():Promise.reject(Error('No se pudo copiar'));
+  }
+  document.getElementById('shareWhatsappDXN').addEventListener('click',function(){abrir('https://api.whatsapp.com/send?text='+encodeURIComponent(mensaje));});
+  document.getElementById('shareFacebookDXN').addEventListener('click',function(){abrir('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url));});
+  document.getElementById('copiarCatalogoDXN').addEventListener('click',function(){copiar(url).then(function(){estado.textContent='✓ Enlace copiado. Ya puedes pegarlo donde quieras.';}).catch(function(){estado.textContent='Copia el enlace que aparece arriba.';});});
+  document.getElementById('shareInstagramDXN').addEventListener('click',function(){
+    // Instagram no tiene enlace universal de publicación de URL. Copia el vínculo y abre Instagram para pegarlo en una ubicación permitida.
+    copiar(url).then(function(){estado.textContent='✓ Enlace copiado. En Instagram puedes pegarlo en tu biografía o en un sticker de enlace de historias.';}).catch(function(){estado.textContent='Copia el enlace de arriba para usarlo en Instagram.';});
+    abrir('https://www.instagram.com/');
+  });
+  document.getElementById('compartirOtrasAppsDXN').addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:titulo,text:texto,url:url}).catch(function(err){if(!err||err.name!=='AbortError')estado.textContent='No fue posible abrir el menú. Utiliza Copiar enlace.';});}
+    else {copiar(url).then(function(){estado.textContent='✓ Enlace copiado. Ahora puedes pegarlo en cualquier aplicación.';}).catch(function(){estado.textContent='Selecciona y copia el enlace de arriba.';});}
+  });
 })();
 </script>
 </body>
