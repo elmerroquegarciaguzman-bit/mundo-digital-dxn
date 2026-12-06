@@ -203,6 +203,102 @@
       .dxn-header-kicker { letter-spacing: 2px; }
     }
   </style>
+
+  <!-- DXN: encabezado compacto y fijo; mantiene botones y lógica originales -->
+  <style>
+    header.brand-gradient {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 3px 14px rgba(12, 30, 74, .18);
+    }
+    header.brand-gradient .dxn-cabecera-compartir {
+      padding-top: 9px !important;
+      padding-bottom: 10px !important;
+    }
+    header.brand-gradient .dxn-cabecera-marca {
+      flex-wrap: nowrap !important;
+      gap: 10px !important;
+    }
+    header.brand-gradient .dxn-brand-logo {
+      width: 46px; height: 46px; flex: 0 0 46px;
+      padding: 4px; border-radius: 11px;
+    }
+    header.brand-gradient .dxn-header-kicker {
+      font-size: 9px; letter-spacing: 1.3px;
+    }
+    header.brand-gradient .dxn-header-name {
+      font-size: clamp(14px, 2.1vw, 19px);
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+    header.brand-gradient .dxn-header-name + p {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      margin-top: 2px;
+    }
+    header.brand-gradient .dxn-acciones-superiores {
+      order: initial !important;
+      width: auto !important;
+      margin: 0 0 0 auto !important;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    header.brand-gradient .dxn-boton-rojo,
+    header.brand-gradient .dxn-boton-carrito {
+      width: 49px; height: 46px;
+      border-radius: 11px;
+      gap: 1px;
+      font-size: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.12);
+    }
+    header.brand-gradient .dxn-acciones-superiores svg {
+      width: 18px; height: 18px;
+    }
+    header.brand-gradient .dxn-contador-carrito {
+      top: -5px; right: -5px;
+      min-width: 17px; height: 17px;
+      font-size: 9px;
+    }
+    header.brand-gradient .dxn-encabezado-descripcion {
+      display: none;
+    }
+    header.brand-gradient #instalarDXN:not(.hidden) {
+      margin-top: 6px;
+      padding: 4px 10px;
+      font-size: 10px;
+    }
+    header.brand-gradient::after { height: 3px; }
+    @media (max-width: 480px) {
+      header.brand-gradient .dxn-cabecera-compartir {
+        padding-left: 9px !important;
+        padding-right: 9px !important;
+      }
+      header.brand-gradient .dxn-cabecera-marca { gap: 6px !important; }
+      header.brand-gradient .dxn-brand-logo {
+        width: 37px; height: 37px; flex: 0 0 37px;
+        padding: 3px; border-radius: 8px;
+      }
+      header.brand-gradient .dxn-header-kicker { font-size: 7px; letter-spacing: .6px; }
+      header.brand-gradient .dxn-header-name { font-size: 12px; }
+      header.brand-gradient .dxn-header-name + p { font-size: 8px; letter-spacing: .5px; }
+      header.brand-gradient .dxn-acciones-superiores { gap: 5px; }
+      header.brand-gradient .dxn-boton-rojo,
+      header.brand-gradient .dxn-boton-carrito {
+        width: 43px; height: 41px;
+        border-radius: 9px;
+        font-size: 7px;
+      }
+      header.brand-gradient .dxn-acciones-superiores svg { width: 16px; height: 16px; }
+    }
+    @media (max-width: 360px) {
+      header.brand-gradient .dxn-header-kicker { display: none; }
+      header.brand-gradient .dxn-header-name { font-size: 11px; }
+      header.brand-gradient .dxn-brand-logo { width: 33px; height: 33px; flex-basis: 33px; }
+      header.brand-gradient .dxn-boton-rojo,
+      header.brand-gradient .dxn-boton-carrito { width: 39px; height: 39px; }
+    }
+  </style>
 </head>
 
 <body>
@@ -253,7 +349,7 @@
         </div>
       </div>
 
-      <p class="text-sm mt-5 text-white/90">
+      <p class="dxn-encabezado-descripcion text-sm mt-5 text-white/90">
         Descubre nuestros productos y encuentra lo que necesitas.
       </p>
 
