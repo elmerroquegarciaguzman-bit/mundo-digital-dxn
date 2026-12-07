@@ -935,6 +935,12 @@ function aplicarFiltros() {
 
         html += '</div>';
 
+        // CONSULTA POR WHATSAPP: disponible incluso para productos sin stock.
+        html += '<button type="button" data-consulta-whatsapp="' + escaparHTML(producto.id) + '" ';
+        html += 'class="mx-3 mt-3 mb-1 border border-green-600 text-green-700 bg-white hover:bg-green-50 rounded-xl py-3 px-2 text-[10px] sm:text-xs font-extrabold">';
+        html += 'Consultar por WhatsApp <span aria-hidden="true">⌄</span>';
+        html += '</button>';
+
 if (disponible) {
 
   html += '<button type="button" ';
@@ -965,6 +971,13 @@ if (disponible) {
     el.addEventListener('click', abrir);
     if (el.tagName === 'IMG') el.addEventListener('keydown', function(e) { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
   });
+  // CONSULTAS DE CADA PRODUCTO: el ID se lee del atributo, sin código incrustado.
+  contenedor.querySelectorAll('[data-consulta-whatsapp]').forEach(function(boton) {
+    boton.addEventListener('click', function() {
+      consultarProductoWhatsAppDXN(boton.getAttribute('data-consulta-whatsapp'));
+    });
+  });
+
   // ACTIVAR BOTONES DEL CARRITO
   contenedor.querySelectorAll('[data-agregar-carrito]').forEach(function(boton) {
 
@@ -1014,6 +1027,29 @@ if (disponible) {
  ************************************************/
 
 var WHATSAPP_DXN = '51977792435';
+
+/** CONSULTA DEL PRODUCTO: distinta a finalizar un pedido del carrito. */
+function consultarProductoWhatsAppDXN(id) {
+  var p = productosOriginales.find(function(x) { return String(x.id) === String(id); });
+  if (!p) { alert('No se encontró el producto.'); return; }
+  var lineas = [
+    'Hola, quisiera consultar por este producto DXN:',
+    '',
+    'Producto: ' + String(p.nombre || ''),
+    'Código: ' + String(p.id || ''),
+    'Presentación: ' + String(p.contenido || 'Por confirmar'),
+    'Precio público: ' + formatoPrecio(p.precioMenudeo),
+    'Precio código (solo afiliados): ' + precioAfiliado(p),
+    'Disponibilidad: ' + ((Number(p.stock) || 0) > 0 ? 'Consultar disponibilidad actual' : 'Sin stock registrado; consultar reposición'),
+    '',
+    'Quisiera saber más sobre sus características, disponibilidad y compra.',
+    'Catálogo: https://tinyurl.com/1126DXNJuley'
+  ];
+  var destino = 'https://wa.me/' + WHATSAPP_DXN + '?text=' + encodeURIComponent(lineas.join('\n'));
+  var ventana = window.open(destino, '_blank', 'noopener,noreferrer');
+  if (!ventana) window.location.href = destino;
+}
+
 var carritoDXN = [];
 
 /************************************************
@@ -1482,6 +1518,7 @@ var datos = [
 
   .obtenerFichaOficialDXN(String(p.id));
   var b = document.getElementById('detalleAgregar'); b.disabled = !(p.stock > 0); b.onclick=function(){agregarAlCarrito(p.id);};
+  document.getElementById('detalleConsultarWhatsapp').onclick = function(){ consultarProductoWhatsAppDXN(p.id); };
   d.showModal();
 }
 
@@ -1588,7 +1625,8 @@ var datos = [
     <div class="bg-green-50 rounded-xl p-3"><p class="text-xs">Precio código</p><strong id="detalleCodigo" class="text-green-700"></strong><p class="text-xs">Exclusivo para afiliados DXN</p></div>
   </div>
   <div id="detalleInfo"></div>
-  <button id="detalleAgregar" type="button" class="w-full mt-5 bg-red-700 text-white rounded-xl p-3 font-bold disabled:opacity-50">Agregar al carrito</button>
+  <button id="detalleConsultarWhatsapp" type="button" class="w-full mt-5 border border-green-600 text-green-700 bg-white hover:bg-green-50 rounded-xl p-3 font-bold">Consultar por WhatsApp ⌄</button>
+  <button id="detalleAgregar" type="button" class="w-full mt-2 bg-red-700 text-white rounded-xl p-3 font-bold disabled:opacity-50">Agregar al carrito</button>
 </dialog>
 <style>#detalleImagen.ampliada {max-height:none; width:100%; cursor:zoom-out;} #detalleProducto::backdrop {background:rgba(0,0,0,.65);}</style>
 <dialog id="pedidoDXN" class="rounded-3xl p-5 w-[94%] max-w-lg max-h-[90vh] overflow-auto backdrop:bg-black/60">
